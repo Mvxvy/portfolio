@@ -142,10 +142,10 @@ export default function KycVerificationCase() {
             every unfinished step was a lost customer.
           </Text>
           <div
-            className={`mt-[15px] flex flex-col gap-[12px] md:mt-[20px] lg:gap-[20px] ${FULL_WIDTH}`}
+            className={`mt-[15px] flex flex-col gap-[20px] md:mt-[20px] md:gap-[25px] ${FULL_WIDTH}`}
           >
             <FunnelChart />
-            <UnderFigure caption="Share of registered users at each stage, before the redesign.">
+            <UnderFigure>
               <Text>
                 I looked for causes in Amplitude and GA4 funnels, support
                 tickets, NPS and in-product errors, then ran a UX audit and
@@ -163,9 +163,11 @@ export default function KycVerificationCase() {
             ESMA and CySEC define what a broker has to collect. Before the first
             trade, people share their address, tax details, job and ID, and take
             a test. Almost nine in ten of those who started left before the end.
+            The percentages below show the share of registered users still in
+            the flow at each step.
           </Text>
           <div
-            className={`mt-[15px] flex flex-col gap-[12px] md:mt-[20px] lg:gap-[20px] ${FULL_WIDTH}`}
+            className={`mt-[15px] flex flex-col gap-[20px] md:mt-[20px] md:gap-[25px] ${FULL_WIDTH}`}
           >
             <ol className="border-b border-line">
               {REQUIRED_STEPS.map((step, i) => (
@@ -186,7 +188,7 @@ export default function KycVerificationCase() {
                 </li>
               ))}
             </ol>
-            <UnderFigure caption="Share of registered users still in the flow at each step up to trading, before the redesign.">
+            <UnderFigure>
               <Text>
                 With the content fixed, I looked for growth around it: the
                 moment people enter the flow, the words it uses, and what
@@ -199,7 +201,6 @@ export default function KycVerificationCase() {
         <Decision
           label="Key decision 1"
           title="Verification comes first"
-          caption="Before, people met the block inside the terminal. Now registration leads straight to verification."
           notes={[
             {
               label: "Result",
@@ -235,7 +236,6 @@ export default function KycVerificationCase() {
         <Decision
           label="Key decision 2"
           title="Call the tax number by its local name"
-          caption="The generic TIN field, the localized version, and the prefill concept."
           notes={[
             {
               label: "Result",
@@ -271,7 +271,6 @@ export default function KycVerificationCase() {
         <Decision
           label="Key decision 3"
           title="Replace manual document review"
-          caption="How identity and address documents are checked."
           notes={[
             {
               label: "Status",
@@ -295,34 +294,23 @@ export default function KycVerificationCase() {
           </Text>
         </Decision>
 
-        <Section title="Smaller fixes" wide>
-          <div className="grid gap-x-[20px] gap-y-[40px] md:grid-cols-2">
+        <Section title="Smaller fixes" figureFirst>
+          <div className="grid gap-x-[20px] gap-y-[40px] sm:grid-cols-2">
             <SmallFix
               title="Progress that moves"
-              loop={{
-                name: "kyc-progress-v3",
-                mobile: { name: "kyc-progress-v3-m", aspect: "aspect-[720/1090]" },
-                alt: "Economic profile step before and after: one continuous progress bar, then six segments with a step counter",
-              }}
+              clip="kyc-progress-v3-m"
+              alt="Economic profile step before and after: one continuous progress bar, then six segments with a step counter"
             >
-              The old bar only moved after a whole group of questions, so people
-              couldn’t tell how much was left and felt stuck. Now there are six
-              segments, one per step, each filling as you answer. You see the
-              whole path and that you are moving along it.
+              People couldn’t tell how much was left. Now there are six
+              segments, each filling as you answer.
             </SmallFix>
             <SmallFix
-              title="A pause before hard steps"
-              loop={{
-                name: "kyc-sheets-v2",
-                mobile: { name: "kyc-sheets-v2-m", aspect: "aspect-[2/3]" },
-                alt: "Three bottom sheets with short messages and a Continue button, shown over the verification form",
-              }}
+              title="Motivation before hard steps"
+              clip="kyc-sheets-v2-m"
+              alt="Three bottom sheets with short messages and a Continue button, shown over the verification form"
             >
-              The brand wasn’t well known, yet the product asked for sensitive
-              data without saying why. A short sheet explains what the data is
-              for, what it unlocks and how it is protected. I tried it before
-              three steps with the highest drop-off. It helped most before the
-              ID check and added friction before Personal data.
+              The brand was unknown in Europe. The sheet explained why we needed
+              the data and helped most before the ID check.
             </SmallFix>
           </div>
         </Section>
@@ -367,7 +355,7 @@ export default function KycVerificationCase() {
   );
 }
 
-/** The page grid: titles and captions on the left, a readable text column on the right. */
+/** The page grid: titles on the left, a readable text column on the right. */
 const COLUMNS = "lg:grid-cols-[minmax(0,1fr)_680px] lg:gap-x-[20px]";
 
 /** Lets a figure break out of the text column on the right and take the whole container. */
@@ -375,18 +363,18 @@ const FULL_WIDTH = "lg:ml-[calc(100%-100cqw)] lg:w-[100cqw]";
 
 function Section({
   title,
-  wide = false,
+  figureFirst = false,
   children,
 }: {
   title: string;
-  /** Title on its own row, content across the whole container. */
-  wide?: boolean;
+  /** The content starts with a figure, so the title lines up with its top edge. */
+  figureFirst?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section
-      className={`grid gap-[15px] pt-[60px] md:pt-[100px] ${
-        wide ? "lg:gap-[30px]" : `lg:items-baseline lg:gap-[20px] ${COLUMNS}`
+      className={`grid gap-[15px] pt-[60px] md:pt-[100px] lg:gap-[20px] ${COLUMNS} ${
+        figureFirst ? "lg:items-start" : "lg:items-baseline"
       }`}
     >
       <h2 className="text-[13px] font-medium uppercase leading-[20px] tracking-[0.06em] text-ink md:text-[14px]">
@@ -419,20 +407,11 @@ function Text({
   );
 }
 
-/** Row below a full-width figure: caption on the left, text on the right. */
-function UnderFigure({
-  caption,
-  children,
-}: {
-  caption: string;
-  children: React.ReactNode;
-}) {
+/** Puts the text below a full-width figure back into the column on the right. */
+function UnderFigure({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`grid gap-y-[20px] md:gap-y-[25px] ${COLUMNS}`}>
-      <p className="max-w-[400px] text-pretty text-[14px] leading-[20px] text-muted lg:pt-[4px]">
-        {caption}
-      </p>
-      {children}
+    <div className={`grid ${COLUMNS}`}>
+      <div className="lg:col-start-2">{children}</div>
     </div>
   );
 }
@@ -440,14 +419,12 @@ function UnderFigure({
 function Decision({
   label,
   title,
-  caption,
   notes,
   figure,
   children,
 }: {
   label: string;
   title: string;
-  caption: string;
   notes: { label: string; text: string }[];
   figure: React.ReactNode;
   children: React.ReactNode;
@@ -459,10 +436,10 @@ function Decision({
       </h3>
       {children}
       <div
-        className={`mt-[5px] flex flex-col gap-[12px] lg:mt-[10px] lg:gap-[20px] ${FULL_WIDTH}`}
+        className={`mt-[5px] flex flex-col gap-[20px] md:gap-[25px] lg:mt-[10px] ${FULL_WIDTH}`}
       >
         {figure}
-        <UnderFigure caption={caption}>
+        <UnderFigure>
           <dl className="flex flex-col gap-[15px] md:gap-[20px]">
             {notes.map((note) => (
               <div
@@ -484,19 +461,22 @@ function Decision({
 
 function SmallFix({
   title,
-  loop,
+  clip,
+  alt,
   children,
 }: {
   title: string;
-  loop: Omit<LoopProps, "aspect" | "sizes">;
+  clip: string;
+  alt: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-[15px]">
-      <Loop
-        {...loop}
-        aspect="aspect-[5/4]"
-        sizes="(max-width: 767px) 100vw, 600px"
+      <LoopVideo
+        name={clip}
+        alt={alt}
+        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 330px"
+        className="aspect-[2/3]"
       />
       <div className="flex flex-col gap-[5px]">
         <h3 className="text-[16px] font-semibold leading-[25px] tracking-[-0.02em] text-ink md:text-[18px] md:leading-[28px]">
