@@ -138,7 +138,8 @@ export default function KycVerificationCase() {
           <Text>
             After sign-up they landed in the trading terminal. They opened
             instruments, tried to trade and hit a block. Nothing told them that
-            verification came first.
+            verification came first. Without it nobody could start trading, so
+            every unfinished step was a lost customer.
           </Text>
           <div
             className={`mt-[15px] flex flex-col gap-[12px] md:mt-[20px] lg:gap-[20px] ${FULL_WIDTH}`}
@@ -198,7 +199,7 @@ export default function KycVerificationCase() {
         <Decision
           label="Key decision 1"
           title="Verification comes first"
-          caption="Before, people met the block inside the terminal. Now they verify first."
+          caption="Before, people met the block inside the terminal. Now registration leads straight to verification."
           notes={[
             {
               label: "Result",
@@ -214,11 +215,21 @@ export default function KycVerificationCase() {
             />
           }
         >
-          The old order could cost people more than time. They could deposit
-          before verifying, and if verification failed, their money got
-          stuck. I moved KYC right after registration, ahead of the deposit.
-          Its first screen shows what is needed to trade and what is only
-          needed to withdraw.
+          <Text>
+            The terminal opened right after registration, even though nobody
+            could trade in it yet. Deposits did work, though. If verification
+            failed later, the money got stuck.
+          </Text>
+          <Text>
+            I changed the navigation: right after registration, people now land
+            on verification instead of the terminal. The terminal is still open
+            to them, but the next step is clear from the start.
+          </Text>
+          <Text>
+            The first screen explains how the product works: five steps unlock
+            trading, and the sixth, proof of address, is only needed to
+            withdraw. People see what to do and why.
+          </Text>
         </Decision>
 
         <Decision
@@ -232,7 +243,7 @@ export default function KycVerificationCase() {
             },
             {
               label: "Next",
-              text: "Prefill the code from details people have already entered. Designed and handed off to development.",
+              text: "Prefill the code: it can be worked out from the name, date and place of birth people have already entered. Designed and handed off to development.",
             },
           ]}
           figure={
@@ -244,12 +255,17 @@ export default function KycVerificationCase() {
             />
           }
         >
-          75% of Italian users said they had no TIN. They didn’t know we
-          meant their Codice Fiscale. They could skip the field, so the
-          problem surfaced later: support asked for the document by email,
-          only about 30% of emails were opened, and accounts got blocked. I
-          localized the field and showed where to find the number on the
-          document.
+          <Text>
+            75% of Italian users said they had no TIN. They didn’t know we meant
+            their Codice Fiscale. They could skip the field, so the problem
+            surfaced later: support asked for the document by email, only about
+            30% of emails were opened, and accounts got blocked.
+          </Text>
+          <Text>
+            I gave the field its local name for each country and showed where to
+            find the number on the document. People could see what to enter the
+            first time, with no emails from support.
+          </Text>
         </Decision>
 
         <Decision
@@ -264,12 +280,19 @@ export default function KycVerificationCase() {
           ]}
           figure={<DocumentCheckTable />}
         >
-          This was more product work than UI. Between the test and a verified
-          ID, more than half of the people still in the flow dropped out: 5.03%
-          became 2.25%. Documents were reviewed by hand, and a failed upload
-          ended the process. A better screen couldn’t fix that. I ran a
-          competitive analysis, made the case for handing the review to Sumsub
-          and mapped the new flow, with a live status for the user.
+          <Text>
+            This was more product work than UI. Between the test and a verified
+            ID, more than half of the people still in the flow dropped out:
+            5.03% became 2.25%. Both documents, ID and proof of address, were
+            reviewed by hand, and a failed upload ended the process. A better
+            screen couldn’t fix that.
+          </Text>
+          <Text>
+            I ran a competitive analysis and made the case for handing the
+            review to Sumsub. Then I designed the new flow: the check is built
+            into the form, a failed document can be uploaded again, and the
+            status updates in real time.
+          </Text>
         </Decision>
 
         <Section title="Smaller fixes" wide>
@@ -282,8 +305,10 @@ export default function KycVerificationCase() {
                 alt: "Economic profile step before and after: one continuous progress bar, then six segments with a step counter",
               }}
             >
-              The old bar only moved after a whole group of questions. Now there
-              are six segments, each filling as you answer.
+              The old bar only moved after a whole group of questions, so people
+              couldn’t tell how much was left and felt stuck. Now there are six
+              segments, one per step, each filling as you answer. You see the
+              whole path and that you are moving along it.
             </SmallFix>
             <SmallFix
               title="A pause before hard steps"
@@ -293,8 +318,11 @@ export default function KycVerificationCase() {
                 alt: "Three bottom sheets with short messages and a Continue button, shown over the verification form",
               }}
             >
-              A short sheet with reassurance and progress. It helped most before
-              the ID check and added friction before Personal data.
+              The brand wasn’t well known, yet the product asked for sensitive
+              data without saying why. A short sheet explains what the data is
+              for, what it unlocks and how it is protected. I tried it before
+              three steps with the highest drop-off. It helped most before the
+              ID check and added friction before Personal data.
             </SmallFix>
           </div>
         </Section>
@@ -429,7 +457,7 @@ function Decision({
       <h3 className="text-[21px] font-medium leading-[1.3] tracking-[-0.03em] text-ink md:text-[28px]">
         {title}
       </h3>
-      <Text>{children}</Text>
+      {children}
       <div
         className={`mt-[5px] flex flex-col gap-[12px] lg:mt-[10px] lg:gap-[20px] ${FULL_WIDTH}`}
       >
