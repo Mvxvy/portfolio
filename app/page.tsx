@@ -1,15 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SiBehance, SiInstagram, SiPinterest } from "react-icons/si";
 import { BuildSomething } from "./BuildSomething";
-import { CopyEmailLink } from "./CopyEmailLink";
+import { SiteFooter } from "./SiteFooter";
 import { SoonCursorCard } from "./SoonCursorCard";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/mkarkach/";
 const TELEGRAM_URL = "http://t.me/maksay17";
-const BEHANCE_URL = "https://www.behance.net/maksay56";
-const INSTAGRAM_URL = "https://www.instagram.com/m_karkach/";
-const PINTEREST_URL = "https://pinterest.com/maksay56/";
 
 const NAV_LINKS = [
   { label: "Linkedin", href: LINKEDIN_URL },
@@ -91,12 +87,6 @@ const POSTS = [
     views: "35к",
     href: "https://habr.com/ru/companies/garage8/articles/874326/",
   },
-];
-
-const FOOTER_LINKS = [
-  { label: "behance", href: BEHANCE_URL, Icon: SiBehance },
-  { label: "pinterest", href: PINTEREST_URL, Icon: SiPinterest },
-  { label: "instagram", href: INSTAGRAM_URL, Icon: SiInstagram },
 ];
 
 export default function Home() {
@@ -319,24 +309,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="flex flex-row items-center justify-between gap-[15px] border-t border-[#e5e5e5] pt-[20px] pb-[30px] text-[15px] font-medium tracking-[-0.75px] md:text-[20px] md:tracking-[-1px]">
-        <CopyEmailLink email="maksay95@gmail.com" />
-        <div className="flex items-center gap-[24px] md:gap-[25px]">
-          {FOOTER_LINKS.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="link-underline -m-[12px] p-[12px] md:m-0 md:p-0"
-            >
-              <Icon className="size-[20px] md:hidden" aria-hidden="true" />
-              <span className="hidden md:inline">{label}</span>
-            </a>
-          ))}
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

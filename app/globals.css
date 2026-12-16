@@ -2,6 +2,11 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --color-ink: #0f0f0f;
+  --color-body: #383838;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
+  --color-surface: #f5f5f5;
 }
 
 html {
