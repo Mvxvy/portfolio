@@ -208,7 +208,7 @@ export default function KycVerificationCase() {
           figure={
             <Loop
               name="kyc-flow-v3"
-              mobile={{ name: "kyc-flow-v3-m", aspect: "aspect-[36/65]" }}
+              mobile={{ name: "kyc-flow-v4-m", aspect: "aspect-[720/1328]" }}
               alt="Before: registration led to the trading terminal, where trading was blocked and deposits could get stuck. After: registration leads to verification, then deposit, then trading"
               aspect="aspect-[16/9]"
             />
@@ -238,7 +238,7 @@ export default function KycVerificationCase() {
           figure={
             <Loop
               name="kyc-tax-v3"
-              mobile={{ name: "kyc-tax-v3-m", aspect: "aspect-[2/3]" }}
+              mobile={{ name: "kyc-tax-v4-m", aspect: "aspect-[720/1240]" }}
               alt="Three versions of the tax step: a generic TIN field where the user ticks “I have no TIN”, a Tax Code field with a picture of the document, and a suggested code worked out from the user’s details"
               aspect="aspect-[16/9]"
             />
@@ -278,6 +278,7 @@ export default function KycVerificationCase() {
               title="Progress that moves"
               loop={{
                 name: "kyc-progress-v3",
+                mobile: { name: "kyc-progress-v3-m", aspect: "aspect-[720/1090]" },
                 alt: "Economic profile step before and after: one continuous progress bar, then six segments with a step counter",
               }}
             >
